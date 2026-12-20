@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "policy_demo",
+    deps = ["@rattle//library/std"],
+)
+

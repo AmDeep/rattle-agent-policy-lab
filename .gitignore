@@ -1,0 +1,7 @@
+/bazel-*
+/bazel-out/
+/bazel-bin/
+/bazel-testlogs/
+/.user.bazelrc
+*.log
+

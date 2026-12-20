@@ -1,0 +1,33 @@
+#[total]
+pub fn remaining_budget(limit: u64, spent: u64) -> u64
+    ensures { result ≤ limit }
+{
+    if spent < limit {
+        limit - spent
+    } else {
+        0
+    }
+}
+
+#[total]
+pub fn action_fits_budget(cost: u64, remaining: u64) -> bool
+{
+    cost <= remaining
+}
+
+#[total]
+pub fn tool_is_allowlisted(requested_tool: u64, allowed_tool: u64) -> bool
+{
+    requested_tool == allowed_tool
+}
+
+#[unconfined]
+fn main() {
+    let remaining = remaining_budget(8, 3);
+    let may_call_write_tool = action_fits_budget(2, remaining);
+    let tool_is_allowed = tool_is_allowlisted(7, 7);
+    println!("remaining action budget: {}", remaining);
+    println!("write tool fits budget: {}", may_call_write_tool);
+    println!("tool is allowlisted: {}", tool_is_allowed);
+}
+
